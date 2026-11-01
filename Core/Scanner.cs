@@ -51,8 +51,8 @@ public class Scanner
             case ':':
             case '<':
             case '>': goto l6;
-            case '=': goto l7;
-            case '!': goto l8;
+            case '=': 
+            case '!': goto l7;
             case '+': case '-': case '*': case '/':
             case '(': case ')': case ',':
                 AddDelimiter(s);
@@ -100,15 +100,10 @@ public class Scanner
 
     l7: 
         c = NextChar();
-        if (c == '=') AddDelimiter("==");
-        else { RetPos(c); Error("Очікується '==' (одинарне '=' недопустиме)"); }
+        if (c == '=') AddDelimiter(s + c);
+        else { RetPos(c); Error($"Очікується '{s}=' (одинарний '{s}' недопустимий)"); }
         goto l1;
-
-    l8: 
-        c = NextChar();
-        if (c == '=') AddDelimiter("!=");
-        else { RetPos(c); Error("Очікується '!=' (самотній '!' недопустимий)"); }
-        goto l1;
+        
 
     lEnd:
         CheckGotoLabels();
