@@ -29,107 +29,119 @@ partial class Form1
     /// </summary>
     private void InitializeComponent()
     {
-        textBox1 = new System.Windows.Forms.TextBox();
-        textBox2 = new System.Windows.Forms.TextBox();
-        dataGridView1 = new System.Windows.Forms.DataGridView();
-        dataGridView2 = new System.Windows.Forms.DataGridView();
-        dataGridView3 = new System.Windows.Forms.DataGridView();
-        button1 = new System.Windows.Forms.Button();
-        button2 = new System.Windows.Forms.Button();
-        ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)dataGridView3).BeginInit();
+        txtSourse = new System.Windows.Forms.TextBox();
+        gridTokens = new System.Windows.Forms.DataGridView();
+        gridIdn = new System.Windows.Forms.DataGridView();
+        gridCon = new System.Windows.Forms.DataGridView();
+        btnAnalyze = new System.Windows.Forms.Button();
+        btnLoad = new System.Windows.Forms.Button();
+        lstErrors = new System.Windows.Forms.ListBox();
+        ((System.ComponentModel.ISupportInitialize)gridTokens).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)gridIdn).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)gridCon).BeginInit();
         SuspendLayout();
         // 
-        // textBox1
+        // txtSourse
         // 
-        textBox1.Location = new System.Drawing.Point(44, 33);
-        textBox1.Multiline = true;
-        textBox1.Name = "textBox1";
-        textBox1.Size = new System.Drawing.Size(595, 81);
-        textBox1.TabIndex = 0;
-        textBox1.TextChanged += textBox1_TextChanged;
+        txtSourse.Location = new System.Drawing.Point(44, 33);
+        txtSourse.Multiline = true;
+        txtSourse.Name = "txtSourse";
+        txtSourse.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+        txtSourse.Size = new System.Drawing.Size(440, 116);
+        txtSourse.TabIndex = 0;
         // 
-        // textBox2
+        // gridTokens
         // 
-        textBox2.Location = new System.Drawing.Point(44, 169);
-        textBox2.Name = "textBox2";
-        textBox2.Size = new System.Drawing.Size(721, 23);
-        textBox2.TabIndex = 1;
+        gridTokens.AllowUserToAddRows = false;
+        gridTokens.AllowUserToDeleteRows = false;
+        gridTokens.AllowUserToResizeColumns = false;
+        gridTokens.AllowUserToResizeRows = false;
+        gridTokens.Anchor = System.Windows.Forms.AnchorStyles.Left;
+        gridTokens.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.ColumnHeader;
+        gridTokens.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        gridTokens.Location = new System.Drawing.Point(44, 221);
+        gridTokens.Name = "gridTokens";
+        gridTokens.ReadOnly = true;
+        gridTokens.Size = new System.Drawing.Size(354, 300);
+        gridTokens.TabIndex = 2;
+        gridTokens.Text = "dataGridView1";
         // 
-        // dataGridView1
+        // gridIdn
         // 
-        dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dataGridView1.Location = new System.Drawing.Point(45, 223);
-        dataGridView1.Name = "dataGridView1";
-        dataGridView1.Size = new System.Drawing.Size(719, 45);
-        dataGridView1.TabIndex = 2;
-        dataGridView1.Text = "dataGridView1";
+        gridIdn.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.ColumnHeader;
+        gridIdn.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        gridIdn.Location = new System.Drawing.Point(422, 374);
+        gridIdn.Name = "gridIdn";
+        gridIdn.Size = new System.Drawing.Size(201, 147);
+        gridIdn.TabIndex = 3;
+        gridIdn.Text = "dataGridView2";
         // 
-        // dataGridView2
+        // gridCon
         // 
-        dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dataGridView2.Location = new System.Drawing.Point(46, 299);
-        dataGridView2.Name = "dataGridView2";
-        dataGridView2.Size = new System.Drawing.Size(717, 40);
-        dataGridView2.TabIndex = 3;
-        dataGridView2.Text = "dataGridView2";
+        gridCon.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.ColumnHeader;
+        gridCon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        gridCon.Location = new System.Drawing.Point(422, 221);
+        gridCon.Name = "gridCon";
+        gridCon.Size = new System.Drawing.Size(201, 126);
+        gridCon.TabIndex = 4;
+        gridCon.Text = "dataGridView3";
         // 
-        // dataGridView3
+        // btnAnalyze
         // 
-        dataGridView3.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dataGridView3.Location = new System.Drawing.Point(48, 373);
-        dataGridView3.Name = "dataGridView3";
-        dataGridView3.Size = new System.Drawing.Size(714, 38);
-        dataGridView3.TabIndex = 4;
-        dataGridView3.Text = "dataGridView3";
+        btnAnalyze.Location = new System.Drawing.Point(515, 33);
+        btnAnalyze.Name = "btnAnalyze";
+        btnAnalyze.Size = new System.Drawing.Size(108, 48);
+        btnAnalyze.TabIndex = 5;
+        btnAnalyze.Text = "Analyze";
+        btnAnalyze.UseVisualStyleBackColor = true;
+        btnAnalyze.Click += btnAnalyze_Click;
         // 
-        // button1
+        // btnLoad
         // 
-        button1.Location = new System.Drawing.Point(674, 38);
-        button1.Name = "button1";
-        button1.Size = new System.Drawing.Size(90, 27);
-        button1.TabIndex = 5;
-        button1.Text = "button1";
-        button1.UseVisualStyleBackColor = true;
+        btnLoad.Location = new System.Drawing.Point(515, 101);
+        btnLoad.Name = "btnLoad";
+        btnLoad.Size = new System.Drawing.Size(108, 48);
+        btnLoad.TabIndex = 6;
+        btnLoad.Text = "Load from File";
+        btnLoad.UseVisualStyleBackColor = true;
+        btnLoad.Click += btnLoad_Click;
         // 
-        // button2
+        // lstErrors
         // 
-        button2.Location = new System.Drawing.Point(674, 87);
-        button2.Name = "button2";
-        button2.Size = new System.Drawing.Size(90, 27);
-        button2.TabIndex = 6;
-        button2.Text = "button2";
-        button2.UseVisualStyleBackColor = true;
+        lstErrors.FormattingEnabled = true;
+        lstErrors.Location = new System.Drawing.Point(44, 164);
+        lstErrors.Name = "lstErrors";
+        lstErrors.Size = new System.Drawing.Size(579, 34);
+        lstErrors.TabIndex = 7;
         // 
         // Form1
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        ClientSize = new System.Drawing.Size(800, 450);
-        Controls.Add(button2);
-        Controls.Add(button1);
-        Controls.Add(dataGridView3);
-        Controls.Add(dataGridView2);
-        Controls.Add(dataGridView1);
-        Controls.Add(textBox2);
-        Controls.Add(textBox1);
+        ClientSize = new System.Drawing.Size(654, 559);
+        Controls.Add(lstErrors);
+        Controls.Add(btnLoad);
+        Controls.Add(btnAnalyze);
+        Controls.Add(gridCon);
+        Controls.Add(gridIdn);
+        Controls.Add(gridTokens);
+        Controls.Add(txtSourse);
         Text = "Form1";
-        ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
-        ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
-        ((System.ComponentModel.ISupportInitialize)dataGridView3).EndInit();
+        ((System.ComponentModel.ISupportInitialize)gridTokens).EndInit();
+        ((System.ComponentModel.ISupportInitialize)gridIdn).EndInit();
+        ((System.ComponentModel.ISupportInitialize)gridCon).EndInit();
         ResumeLayout(false);
         PerformLayout();
     }
 
-    private System.Windows.Forms.TextBox textBox2;
-    private System.Windows.Forms.DataGridView dataGridView1;
-    private System.Windows.Forms.DataGridView dataGridView2;
-    private System.Windows.Forms.DataGridView dataGridView3;
-    private System.Windows.Forms.Button button1;
-    private System.Windows.Forms.Button button2;
+    private System.Windows.Forms.ListBox lstErrors;
+    private System.Windows.Forms.DataGridView gridTokens;
+    private System.Windows.Forms.DataGridView gridIdn;
+    private System.Windows.Forms.DataGridView gridCon;
+    private System.Windows.Forms.Button btnAnalyze;
+    private System.Windows.Forms.Button btnLoad;
 
-    private System.Windows.Forms.TextBox textBox1;
+    private System.Windows.Forms.TextBox txtSourse;
 
     #endregion
 }
