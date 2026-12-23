@@ -7,12 +7,15 @@ public partial class Form1 : Form
     
     private readonly Scanner _scanner = new();
     private readonly Parser _parser = new();
+    private readonly PolizGenerator _polizGenerator = new();
     
     private ScannerResult? _scanResult;
     private ParserResult? _parseResult;
+    private PolizResult? _polizResult;
     
     private const string LexPrefix = "Лексичний аналіз: ";
     private const string SyntaxPrefix = "Синтаксичний аналіз: ";
+    private const string PolizPrefix = "ПОЛІЗ: ";
     
     public Form1()
     {
@@ -33,10 +36,11 @@ public partial class Form1 : Form
     
     private void btnAnalyze_Click(object sender, EventArgs e) => RunScanner();
     private void btnParse_Click(object sender, EventArgs e) => RunParser();
+    private void btnPoliz_Click(object sender, EventArgs e) => RunPoliz();
     
     private void btnRunAll_Click(object sender, EventArgs e)
     {
-        _ = RunScanner() && RunParser();
+        _ = RunScanner() && RunParser() && RunPoliz();
     }
     
     private bool RunScanner()
@@ -98,6 +102,30 @@ public partial class Form1 : Form
 
         return _parseResult.Success;
     }
+
+    private bool RunPoliz()
+    {
+        if (_scanResult == null || _parseResult == null || !_parseResult.Success)
+        {
+            MessageBox.Show("Спочатку виконайте синтаксичний аналіз без помилок.");
+            return false;
+        }
+        ResetPoliz();
+        _polizResult = _polizGenerator.Generate(_scanResult.Tokens);
+        
+        txtPoliz.Text = _polizResult.ToString();
+        gridPoliz.DataSource = _polizResult.Steps.Select(s => new
+        {
+            N = s.N,
+            Лексема = s.Lexeme,
+            Стек_операторів = s.Stack,
+            Додано = s.Added,
+            ПОЛІЗ = s.Poliz
+        }).ToList();
+
+        AddMessage(PolizPrefix, $"побудовано, {_polizResult.Items.Count} елементів");
+        return true;
+    }
     
     private void AddMessage(string prefix, string text)
     {
@@ -128,4 +156,13 @@ public partial class Form1 : Form
         gridParse.DataSource = null;
         RemoveMessages(SyntaxPrefix);
     }
+    
+    private void ResetPoliz()
+    {
+        _polizResult = null;
+        txtPoliz.Clear();
+        gridPoliz.DataSource = null;
+        RemoveMessages(PolizPrefix);
+    }
+    
 }
