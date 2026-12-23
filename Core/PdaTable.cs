@@ -11,7 +11,7 @@ public enum PdaAction
 
 public record PdaTransition(int? Input, PdaAction Action, int NextState=0, int ReturnState=0, string Message="");
 
-public class PdaTable
+public static class PdaTable
 {
     public const int Eof = 0;
     public const int Start = 1;

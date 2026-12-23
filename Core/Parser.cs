@@ -19,7 +19,7 @@ public class Parser
             string lexeme = cur?.Text ?? "EOF";
             string stackText = stack.Count == 0 ? "—" : string.Join(" ", stack.Reverse());
             var t = PdaTable.States[state].FirstOrDefault(x => x.Input == null || x.Input == code);
-            if (t != null)
+            if (t == null)
             {
                 Fail(result, n, state, lexeme, stackText, $"Немає переходу зі стану {state}", line);
                 return result;
