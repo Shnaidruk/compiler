@@ -1,4 +1,5 @@
 using Core;
+using System.Globalization;
 
 namespace UI;
 
@@ -8,14 +9,17 @@ public partial class Form1 : Form
     private readonly Scanner _scanner = new();
     private readonly Parser _parser = new();
     private readonly PolizGenerator _polizGenerator = new();
+    private readonly Interpreter _interpreter = new();
     
     private ScannerResult? _scanResult;
     private ParserResult? _parseResult;
     private PolizResult? _polizResult;
+    private InterpreterResult? _runResult;
     
     private const string LexPrefix = "Лексичний аналіз: ";
     private const string SyntaxPrefix = "Синтаксичний аналіз: ";
     private const string PolizPrefix = "ПОЛІЗ: ";
+    private const string RunPrefix = "Виконання: ";
     
     public Form1()
     {
@@ -25,6 +29,7 @@ public partial class Form1 : Form
         gridCon.ReadOnly = true;
         
         txtSourse.TextChanged += (_, _) => ResetScanner();
+        txtSourse.TextChanged += (_, _) => ResetPoliz();
     }
 
     private void btnLoad_Click(object sender, EventArgs e)
@@ -37,10 +42,11 @@ public partial class Form1 : Form
     private void btnAnalyze_Click(object sender, EventArgs e) => RunScanner();
     private void btnParse_Click(object sender, EventArgs e) => RunParser();
     private void btnPoliz_Click(object sender, EventArgs e) => RunPoliz();
+    private void btnRun_Click(object sender, EventArgs e) => RunProgram();
     
     private void btnRunAll_Click(object sender, EventArgs e)
     {
-        _ = RunScanner() && RunParser() && RunPoliz();
+        _ = RunScanner() && RunParser() && RunPoliz() && RunProgram();
     }
     
     private bool RunScanner()
@@ -127,10 +133,66 @@ public partial class Form1 : Form
         return true;
     }
     
+    private bool RunProgram()
+    {
+        if (_polizResult == null)
+        {
+            MessageBox.Show("Спочатку побудуйте ПОЛІЗ.");
+            return false;
+        }
+
+        ResetRun();
+        
+        if (!TryReadInput(out Queue<double> input))
+            return false;
+
+        _runResult = _interpreter.Run(_polizResult.Items,
+            name => input.Count > 0 ? input.Dequeue() : null);
+
+        txtOutput.Lines = _runResult.Output.ToArray();
+        gridRun.DataSource = _runResult.Steps.Select(s => new
+        {
+            N = s.N,
+            Стек_операндів = s.Stack,
+            Залишок_ПОЛІЗу = s.Rest,
+            Коментар = s.Comment
+        }).ToList();
+
+        if (_runResult.Success)
+            AddMessage(RunPrefix, "завершено успішно");
+        else
+            foreach (var err in _runResult.Errors)
+                AddMessage(RunPrefix, $"рядок {err.Line}: {err.Message}");
+
+        if (input.Count > 0)
+            AddMessage(RunPrefix, $"не використано вхідних значень: {input.Count}");
+
+        return _runResult.Success;
+    }
+    
+    private bool TryReadInput(out Queue<double> values)
+    {
+        values = new Queue<double>();
+        string[] parts = txtInput.Text.Split(
+            new[] { ' ', '\t', '\r', '\n', ';' }, StringSplitOptions.RemoveEmptyEntries);
+
+        foreach (string p in parts)
+        {
+            if (!double.TryParse(p.Replace(',', '.'), NumberStyles.Float,
+                    CultureInfo.InvariantCulture, out double v))
+            {
+                AddMessage(RunPrefix, $"некоректне вхідне значення '{p}'");
+                return false;
+            }
+            values.Enqueue(v);
+        }
+        return true;
+    }
+    
     private void AddMessage(string prefix, string text)
     {
         lstErrors.Items.Add(prefix + text);
-        lstErrors.TopIndex = lstErrors.Items.Count - 1; // прокрутити до останнього
+        lstErrors.TopIndex = lstErrors.Items.Count - 1; 
     }
     
     private void RemoveMessages(string prefix)
@@ -163,6 +225,14 @@ public partial class Form1 : Form
         txtPoliz.Clear();
         gridPoliz.DataSource = null;
         RemoveMessages(PolizPrefix);
+    }
+    
+    private void ResetRun()
+    {
+        _runResult = null;
+        txtOutput.Clear();
+        gridRun.DataSource = null;
+        RemoveMessages(RunPrefix);
     }
     
 }
